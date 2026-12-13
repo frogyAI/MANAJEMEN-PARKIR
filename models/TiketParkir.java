@@ -13,19 +13,20 @@ public class TiketParkir implements Pembayaran {
     private long durasiJam;
     private double totalBiaya;
 
-    private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+    public static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 
     public TiketParkir(int idTiket, Kendaraan kendaraan) {
         this.idTiket = idTiket;
         this.kendaraan = kendaraan;
-        this.waktuMasuk = LocalDateTime.now(); 
+        this.waktuMasuk = LocalDateTime.now();
     }
 
     public void setWaktuKeluar() {
         this.waktuKeluar = LocalDateTime.now();
         long menit = Duration.between(waktuMasuk, waktuKeluar).toMinutes();
         this.durasiJam = (long) Math.ceil(menit / 60.0);
-        if (this.durasiJam < 1) this.durasiJam = 1;
+        if (this.durasiJam < 1)
+            this.durasiJam = 1;
         this.totalBiaya = kendaraan.getTarifPerJam() * durasiJam;
     }
 
@@ -55,10 +56,27 @@ public class TiketParkir implements Pembayaran {
         System.out.println("=================================\n");
     }
 
-    public int getIdTiket() { return idTiket; }
-    public Kendaraan getKendaraan() { return kendaraan; }
-    public LocalDateTime getWaktuMasuk() { return waktuMasuk; }
-    public LocalDateTime getWaktuKeluar() { return waktuKeluar; }
-    public long getDurasiJam() { return durasiJam; }
-    public double getTotalBiaya() { return totalBiaya; }
+    public int getIdTiket() {
+        return idTiket;
+    }
+
+    public Kendaraan getKendaraan() {
+        return kendaraan;
+    }
+
+    public LocalDateTime getWaktuMasuk() {
+        return waktuMasuk;
+    }
+
+    public LocalDateTime getWaktuKeluar() {
+        return waktuKeluar;
+    }
+
+    public long getDurasiJam() {
+        return durasiJam;
+    }
+
+    public double getTotalBiaya() {
+        return totalBiaya;
+    }
 }

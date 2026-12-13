@@ -32,7 +32,7 @@ public class ParkirService {
         System.out.println("\n>>> Kendaraan BERHASIL MASUK.");
         System.out.println(">>> ID Tiket   : " + tiket.getIdTiket());
         System.out.println(">>> Plat Nomor : " + kendaraan.getPlatNomor());
-        System.out.println(">>> Waktu Masuk: " + tiket.getWaktuMasuk());
+        System.out.println(">>> Waktu Masuk: " + tiket.getWaktuMasuk().format(TiketParkir.FORMAT));
     }
 
     // Overloading: cari berdasarkan plat
@@ -55,7 +55,8 @@ public class ParkirService {
         return null;
     }
 
-    // 4, 5, 6, 7, 8. KELUAR -> Hitung Otomatis -> Verifikasi -> Cetak Struk -> Keluar
+    // 4, 5, 6, 7, 8. KELUAR -> Hitung Otomatis -> Verifikasi -> Cetak Struk ->
+    // Keluar
     public void prosesKendaraanKeluar(Scanner scanner) {
         System.out.print("Masukkan Plat Nomor (atau ID Tiket): ");
         String input = scanner.nextLine().trim();
@@ -68,7 +69,8 @@ public class ParkirService {
             try {
                 int id = Integer.parseInt(input);
                 tiket = cariKendaraan(id);
-            } catch (NumberFormatException ignored) {}
+            } catch (NumberFormatException ignored) {
+            }
         }
 
         if (tiket == null) {
@@ -124,7 +126,7 @@ public class ParkirService {
             for (TiketParkir t : daftarParkir) {
                 System.out.println("- ID " + t.getIdTiket() + " | " + t.getKendaraan().getPlatNomor() +
                         " | " + t.getKendaraan().getClass().getSimpleName() +
-                        " | Masuk: " + t.getWaktuMasuk());
+                        " | Masuk: " + t.getWaktuMasuk().format(TiketParkir.FORMAT));
             }
         }
         System.out.println("============================");
