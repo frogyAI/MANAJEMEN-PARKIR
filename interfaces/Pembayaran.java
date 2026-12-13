@@ -1,5 +1,5 @@
 package interfaces;
 
 public interface Pembayaran {
-    void prosesPembayaran(double totalBiaya);
+    void prosesPembayaran(double uangDibayar);
 }

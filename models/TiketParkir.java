@@ -12,13 +12,31 @@ public class TiketParkir implements Pembayaran {
     private LocalDateTime waktuKeluar;
     private long durasiJam;
     private double totalBiaya;
+    private double uangDibayar;
 
-    public static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+    private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 
+    // Membuat tiket baru.
     public TiketParkir(int idTiket, Kendaraan kendaraan) {
+        this(idTiket, kendaraan, LocalDateTime.now());
+    }
+
+    // Membuat tiket dengan waktu masuk yang dibaca dari CSV.
+    public TiketParkir(int idTiket, Kendaraan kendaraan, LocalDateTime waktuMasuk) {
         this.idTiket = idTiket;
         this.kendaraan = kendaraan;
-        this.waktuMasuk = LocalDateTime.now();
+        this.waktuMasuk = waktuMasuk;
+    }
+
+    // Memulihkan transaksi selesai dari CSV.
+    public TiketParkir(int idTiket, Kendaraan kendaraan, LocalDateTime waktuMasuk,
+            LocalDateTime waktuKeluar, long durasiJam, double totalBiaya,
+            double uangDibayar) {
+        this(idTiket, kendaraan, waktuMasuk);
+        this.waktuKeluar = waktuKeluar;
+        this.durasiJam = durasiJam;
+        this.totalBiaya = totalBiaya;
+        this.uangDibayar = uangDibayar;
     }
 
     public void setWaktuKeluar() {
@@ -30,8 +48,16 @@ public class TiketParkir implements Pembayaran {
         this.totalBiaya = kendaraan.getTarifPerJam() * durasiJam;
     }
 
+    public void batalkanProsesKeluar() {
+        this.waktuKeluar = null;
+        this.durasiJam = 0;
+        this.totalBiaya = 0;
+        this.uangDibayar = 0;
+    }
+
     @Override
     public void prosesPembayaran(double uangDibayar) {
+        this.uangDibayar = uangDibayar;
     }
 
     public void cetakStruk(double uangDibayar) {
@@ -50,7 +76,7 @@ public class TiketParkir implements Pembayaran {
         System.out.println("---------------------------------");
         System.out.println("Total Biaya   : Rp " + totalBiaya);
         System.out.println("Uang Bayar    : Rp " + uangDibayar);
-        System.out.println("Kembalian     : Rp " + (uangDibayar - totalBiaya));
+        System.out.println("Kembalian     : Rp " + getKembalian());
         System.out.println("=================================");
         System.out.println("  Terima kasih telah memarkir!   ");
         System.out.println("=================================\n");
@@ -78,5 +104,13 @@ public class TiketParkir implements Pembayaran {
 
     public double getTotalBiaya() {
         return totalBiaya;
+    }
+
+    public double getUangDibayar() {
+        return uangDibayar;
+    }
+
+    public double getKembalian() {
+        return uangDibayar - totalBiaya;
     }
 }

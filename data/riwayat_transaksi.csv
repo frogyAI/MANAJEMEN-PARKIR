@@ -1,0 +1,3 @@
+id,plat,merk,jenis,waktuMasuk,waktuKeluar,durasiJam,tarifPerJam,totalBiaya,uangDibayar,kembalian
+1,kt 2020 ls,jawa,Motor,2026-12-13T18:00:35.142612500,2026-12-13T18:05:03.560284300,1,2000.0,2000.0,50000.0,48000.0
+11,kt 5050 eal,scopy,Motor,2026-12-13T18:17:54.747031800,2026-12-13T18:18:37.969211400,1,2000.0,2000.0,10000.0,8000.0
